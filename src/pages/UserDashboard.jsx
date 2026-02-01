@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { AuthContext } from "../context/AuthContext";
+import "../App.css";
 
 const UserDashboard = () => {
   const [student, setStudent] = useState(null);
@@ -11,14 +12,14 @@ const UserDashboard = () => {
 
   const role = localStorage.getItem("role")?.replace("ROLE_", "");
 
-  // ================= FETCH MY PROFILE =================
+  // FETCH PROFILE
   useEffect(() => {
     api.get("/students/me")
       .then(res => setStudent(res.data))
       .catch(err => console.error(err));
   }, []);
 
-  // ================= UPDATE PROFILE =================
+  // UPDATE PROFILE
   const updateProfile = () => {
     api.put("/students/me", {
       name: student.name,
@@ -28,66 +29,59 @@ const UserDashboard = () => {
         setStudent(res.data);
         alert("Profile updated");
       })
-      .catch(err => {
-        console.error(err);
-        alert("Update failed");
-      });
+      .catch(() => alert("Update failed"));
   };
 
-  // ================= LOGOUT =================
+  // LOGOUT
   const handleLogout = () => {
     logout();
     navigate("/", { replace: true });
   };
 
-  if (!student) return <p>Loading...</p>;
+  if (!student) return <p className="loading">Loading...</p>;
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Dashboard</h1>
-      <p>Welcome, <b>{student.name}</b></p>
+    <div className="student-page">
 
-      <div
-        style={{
-          border: "1px solid #ccc",
-          padding: "20px",
-          marginTop: "20px",
-          width: "400px"
-        }}
-      >
-        <h3>Profile</h3>
+      <h1 className="title">User Dashboard</h1>
+      <p className="welcome">
+        Welcome, <b>{student.name}</b>
+      </p>
 
-        <label>Name</label><br />
+      <div className="card">
+        <h3>My Profile</h3>
+
+        <label>Name</label>
         <input
           value={student.name}
           onChange={e =>
             setStudent({ ...student, name: e.target.value })
           }
         />
-        <br /><br />
 
-        <label>Email</label><br />
+        <label>Email</label>
         <input value={student.email} disabled />
-        <br /><br />
 
-        <label>Department</label><br />
+        <label>Department</label>
         <input
           value={student.department}
           onChange={e =>
             setStudent({ ...student, department: e.target.value })
           }
         />
-        <br /><br />
 
-        <label>Role</label><br />
+        <label>Role</label>
         <input value={role} disabled />
-        <br /><br />
 
-        <button onClick={updateProfile}>Update Profile</button>
-        &nbsp;
-        {/* <button onClick={handleLogout}>Logout</button> */}
-        <button onClick={handleLogout}>Logout</button>
+        <button className="btn-edit" onClick={updateProfile}>
+          Update Profile
+        </button>
+
+        <button className="btn-logout" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
+
     </div>
   );
 };

@@ -2,6 +2,7 @@ import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { AuthContext } from "../context/AuthContext";
+import "../App.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -21,7 +22,7 @@ const Login = () => {
       const res = await api.post("/auth/login", { email, password });
       login(res.data);
       navigate("/dashboard");
-    } catch (err) {
+    } catch {
       setError("Invalid email or password");
     } finally {
       setLoading(false);
@@ -29,83 +30,46 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
-        
-        {/* Title */}
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
-          Welcome Back 👋
-        </h2>
-        <p className="text-center text-gray-500 mb-8">
-          Login to continue
-        </p>
+    <div className="login-page">
+      <div className="login-card">
+        <h2 className="login-frontline"> WECLOME BACK ! </h2>
+        <h2 className="login-title">StudentHub</h2>
+        <p className="login-subtitle">Login to your account</p>
 
-        {/* Error */}
-        {error && (
-          <div className="mb-4 text-sm text-red-600 bg-red-100 p-3 rounded-lg">
-            {error}
-          </div>
-        )}
+        {error && <div className="login-error">{error}</div>}
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          
-          {/* Email */}
-          <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
-              className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
+        <form onSubmit={handleSubmit}>
+          <label>Email</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter email"
+            required
+          />
 
-          {/* Password */}
-          <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              className="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
+          <label>Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter Password"
+            required
+          />
 
-          {/* Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 text-white font-semibold rounded-xl 
-                       bg-indigo-600 hover:bg-indigo-700 transition 
-                       disabled:opacity-60 disabled:cursor-not-allowed"
-          >
+          <button type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
-        {/* Footer */}
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="login-footer">
           Don’t have an account?{" "}
-          <span
-            onClick={() => navigate("/register")}
-            className="text-indigo-600 cursor-pointer hover:underline"
-          >
-            Register
-          </span>
+          <span onClick={() => navigate("/register")}>Register</span>
         </p>
+
       </div>
     </div>
   );
 };
 
 export default Login;
-
